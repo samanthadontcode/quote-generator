@@ -14,23 +14,16 @@ fetch(`https://taylor-swift-api.sarbo.workers.dev/songs`)
     
 button.addEventListener("click", function() {
     const randomIndex = Math.floor(Math.random() * songs.length);
-    let songId = songs[randomIndex].song_id;
-    fetch(`https://taylor-swift-api.sarbo.workers.dev/songs/${songId}`)
+    const songId = songs[randomIndex].song_id;
+    const albumId = songs[randomIndex].album_id;
+    song.textContent = songs[randomIndex].title;
+
+    fetch(`https://taylor-swift-api.sarbo.workers.dev/albums`)
         .then(response => response.json())
-        .then(data => {
-            song.textContent = data.song_title;
-            
-            return fetch(`https://taylor-swift-api.sarbo.workers.dev/albums`)
-                .then(response => response.json())
-                .then(albums => {
-                    const albumName = albums.find(
-                        albumName => albumName.album_id === data.album_id
-                    ); 
-                    album.textContent = albumName.title;
-                    console.log(albumName.title);
-                });
+        .then(albums => {
+            const albumName = albums.find(
+            albumName => albumName.album_id === albumId
+            ); 
+            album.textContent = albumName.title;
         });
-})
-
-
-  
+});
