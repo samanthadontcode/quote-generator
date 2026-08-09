@@ -3,9 +3,18 @@ const song = document.querySelector("#song");
 const album = document.querySelector("#album");
 const button = document.querySelector("#new-song");
 
+let songs = [];
+
+fetch(`https://taylor-swift-api.sarbo.workers.dev/songs`)
+    .then(response => response.json())
+    .then(data => {
+        songs = data;
+    });
+
     
 button.addEventListener("click", function() {
-    let songId = Math.floor(Math.random()*100);
+    const randomIndex = Math.floor(Math.random() * songs.length);
+    let songId = songs[randomIndex].song_id;
     fetch(`https://taylor-swift-api.sarbo.workers.dev/songs/${songId}`)
         .then(response => response.json())
         .then(data => {
